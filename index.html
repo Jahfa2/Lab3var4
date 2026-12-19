@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Лабораторная работа по SVG и CSS-анимациям.">
+  <title>SVG и CSS-анимации — Мелешкова Елена</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="animation.js" defer></script>
+</head>
+<body>
+  <header class="page-header">
+    <div class="container header-inner">
+      <div>
+        <p class="eyebrow">Лабораторная работа · ИВТ3</p>
+        <h1>SVG и CSS-анимации</h1>
+        <p class="author">Елена Мелешкова, 3 курс</p>
+      </div>
+      <nav aria-label="Анимации">
+        <a href="#animation10">10</a>
+        <a href="#animation11">11</a>
+        <a href="#animation12">12</a>
+        <a href="#animation20">20</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="demo" id="animation10">
+      <div class="section-head">
+        <div><p class="number">Анимация 10</p><h2>Рукописный текст</h2></div>
+        <button class="button" type="button" id="replay-writing">Показать заново ↻</button>
+      </div>
+      <p class="description">Каждая буква надписи «Привет, меня зовут Лена» проявляется вдоль собственного криволинейного сплайна.</p>
+      <div class="writing-stage">
+        <svg id="writing" class="writing run" viewBox="0 15 958 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="writing-title">
+          <title id="writing-title">Привет, меня зовут Лена — рукописный текст</title>
+          <defs>
+            <!-- Фильтр выделяет тёмные чернила на фотографии. -->
+            <filter id="ink" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+              <feColorMatrix type="matrix" values="0 0 0 0 .23  0 0 0 0 .27  0 0 0 0 .38  -6.5 0 3 0 2.85"/>
+            </filter>
+            <mask id="handwriting-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="958" height="238">
+              <rect width="958" height="238" fill="black"/>
+              <g fill="none" stroke="white" stroke-width="25" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Привет: семь фрагментов, включая запятую. pathLength уравнивает длину каждого сплайна. -->
+                <path class="ink-stroke" style="--i:0" pathLength="100" d="M66 164 C72 148 73 123 77 108 C79 98 82 92 87 94 C94 96 81 110 75 113 C84 110 96 106 103 104 C98 125 96 150 91 156 C91 138 97 120 102 104"/>
+                <path class="ink-stroke" style="--i:1" pathLength="100" d="M99 193 C106 174 108 147 111 128 C112 121 116 116 122 115 C134 112 127 129 118 137 C113 142 109 137 113 131 C120 132 127 128 133 119"/>
+                <path class="ink-stroke" style="--i:2" pathLength="100" d="M133 120 C135 112 139 110 139 116 C137 127 133 139 139 137 C146 134 153 126 158 115 C156 125 154 136 151 151 C150 159 149 161 150 151 C153 138 159 125 169 117"/>
+                <path class="ink-stroke" style="--i:3" pathLength="100" d="M166 135 C170 113 190 82 206 70 C220 59 219 67 210 83 C199 99 180 109 172 123 C165 134 174 140 186 130 C193 123 195 115 189 115 C181 115 176 122 174 126"/>
+                <path class="ink-stroke" style="--i:4" pathLength="100" d="M221 126 C229 116 241 106 232 105 C224 106 220 119 225 124 C229 131 240 122 251 114"/>
+                <path class="ink-stroke" style="--i:5" pathLength="100" d="M252 116 C263 102 273 97 272 103 C271 111 265 126 259 123 C253 121 263 108 279 102 C274 110 269 122 273 123 C280 121 291 104 296 95 M267 97 C282 84 299 83 311 84"/>
+                <path class="ink-stroke" style="--i:6" pathLength="100" d="M321 128 C330 126 342 133 339 142 C337 149 323 155 313 158"/>
+                <!-- меня -->
+                <path class="ink-stroke" style="--i:7" pathLength="100" d="M363 123 C368 110 378 95 384 97 C391 99 382 111 382 115 C390 110 396 95 402 95 C409 96 398 109 399 112 C406 108 410 103 417 98"/>
+                <path class="ink-stroke" style="--i:8" pathLength="100" d="M407 112 C416 104 427 99 421 94 C412 94 407 107 413 112 C422 116 430 105 437 98"/>
+                <path class="ink-stroke" style="--i:9" pathLength="100" d="M431 111 C439 103 443 95 447 93 C450 99 443 106 442 107 C451 109 457 97 463 92 C461 102 455 110 459 111 C466 110 470 103 475 97"/>
+                <path class="ink-stroke" style="--i:10" pathLength="100" d="M475 99 C487 88 500 74 496 74 C485 74 477 89 478 99 C480 107 490 108 493 101 C495 94 490 89 485 95 C482 102 490 109 507 104"/>
+                <!-- зовут -->
+                <path class="ink-stroke" style="--i:11" pathLength="100" d="M548 100 C556 91 569 82 576 86 C581 89 568 99 560 101 C572 102 584 106 581 116 C578 126 558 137 548 129 C542 125 547 117 557 115 C565 113 572 114 581 109"/>
+                <path class="ink-stroke" style="--i:12" pathLength="100" d="M581 103 C588 95 602 82 608 85 C616 90 603 103 593 107 C583 109 584 99 594 95 C604 95 607 101 614 97"/>
+                <path class="ink-stroke" style="--i:13" pathLength="100" d="M611 101 C616 85 630 60 642 51 C651 45 651 53 643 65 C632 81 622 88 615 96 C610 106 620 106 630 99 C637 93 638 86 631 87 C624 87 620 93 617 96"/>
+                <path class="ink-stroke" style="--i:14" pathLength="100" d="M638 90 C646 83 658 74 659 79 C659 86 647 96 652 99 C660 102 674 88 678 81 C680 88 676 109 668 129 C662 148 651 159 640 155 C624 150 627 134 641 128 C653 123 664 126 675 121"/>
+                <path class="ink-stroke" style="--i:15" pathLength="100" d="M681 91 C691 78 698 72 702 71 C706 73 700 85 696 94 C695 101 698 100 701 92 M694 67 C710 69 721 71 733 65"/>
+                <!-- Лена -->
+                <path class="ink-stroke" style="--i:16" pathLength="100" d="M779 88 C789 75 805 51 818 34 C825 27 826 34 820 48 C812 66 805 83 804 88 C807 86 810 82 817 77"/>
+                <path class="ink-stroke" style="--i:17" pathLength="100" d="M811 83 C821 76 835 65 840 67 C842 71 831 81 823 83 C820 89 831 90 841 83 C846 80 850 76 855 73"/>
+                <path class="ink-stroke" style="--i:18" pathLength="100" d="M845 83 C853 77 860 69 865 65 C863 73 855 82 860 83 C868 81 872 74 878 69 C878 74 874 81 877 82 C884 80 886 76 889 74"/>
+                <path class="ink-stroke" style="--i:19" pathLength="100" d="M878 80 C882 71 892 65 899 66 C902 70 896 78 890 79 C885 80 884 75 889 70 C894 67 896 68 897 71 C897 78 904 84 911 86"/>
+              </g>
+            </mask>
+          </defs>
+          <!-- Источник — предоставленная фотография; SVG-маска открывает реальные чернила. -->
+          <image href="handwriting.png" x="0" y="0" width="958" height="238" filter="url(#ink)" mask="url(#handwriting-mask)"/>
+        </svg>
+      </div>
+      <details class="source"><summary>Исходная фотография рукописного текста</summary>
+        <figure><img src="handwriting.png" width="958" height="238" alt="Рукописная фраза «Привет, меня зовут Лена» на клетчатой бумаге"><figcaption>Снимок текста, написанного на листе бумаги.</figcaption></figure>
+      </details>
+    </section>
+
+    <section class="demo" id="animation11">
+      <div class="section-head"><div><p class="number">Анимация 11</p><h2>Перелёт Донецк — Москва</h2></div><output id="flight-percent" for="flight-range" class="flight-percent">0%</output></div>
+      <p class="description">Перетащите самолёт по направляющей. Во время движения он увеличивается, появляются облака, а пройденная часть маршрута окрашивается в чёрный цвет.</p>
+      <div class="flight-stage" id="flight-scene">
+        <div class="flight-route">
+          <span class="city city-start">Донецк</span>
+          <div class="runway">
+            <div class="track" aria-hidden="true"><div class="track-filled"></div></div>
+            <div class="cloud cloud-one" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="cloud cloud-two" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="airplane" aria-hidden="true">
+              <div class="plane-shape">
+                <span class="plane-tail"></span><span class="plane-wing wing-top"></span><span class="plane-wing wing-bottom"></span>
+                <span class="plane-engine engine-top"></span><span class="plane-engine engine-bottom"></span>
+                <span class="plane-body"></span><span class="plane-cockpit"></span><span class="plane-stripe"></span>
+              </div>
+            </div>
+            <input id="flight-range" type="range" min="0" max="100" value="0" step="1" aria-label="Прогресс перелёта">
+          </div>
+          <span class="city city-end">Москва</span>
+        </div>
+      </div>
+      <div class="flight-status"><span id="flight-state" role="status">Начальное состояние · Донецк</span><button class="text-button" type="button" id="reset-flight">Вернуться к началу</button></div>
+    </section>
+
+    <section class="demo" id="animation12">
+      <div class="section-head"><div><p class="number">Анимация 12</p><h2>Кофемашина</h2></div></div>
+      <p class="description">Переключатели поворачиваются, кофе течёт из носика в чашку, а затем поднимается пар. Все детали и анимация созданы средствами HTML и CSS.</p>
+      <div class="coffee-widget">
+        <input type="checkbox" class="pause-input" id="pause-coffee">
+        <label class="button coffee-control" for="pause-coffee"><span class="play-text">Пауза ⏸</span><span class="pause-text">Продолжить ▶</span></label>
+        <div class="coffee-stage">
+          <div class="coffee-machine" aria-hidden="true">
+            <div class="machine-case"></div>
+            <div class="machine-niche"></div>
+            <div class="machine-top">
+              <div class="switch switch-left"><span></span></div>
+              <div class="switch switch-right"><span></span></div>
+              <div class="machine-light"></div>
+              <div class="vents"><i></i><i></i><i></i></div>
+            </div>
+            <div class="brew-head"><span></span></div>
+            <div class="brew-handle"></div>
+            <div class="brew-nozzle"></div>
+            <div class="coffee-flow"></div>
+            <div class="steam steam-one"></div><div class="steam steam-two"></div><div class="steam steam-three"></div>
+            <div class="cup-handle"></div>
+            <div class="cup"><div class="coffee-fill"></div></div>
+            <div class="machine-tray"></div>
+            <div class="machine-base"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo" id="animation20">
+      <div class="section-head"><div><p class="number">Анимация 20</p><h2>Живой бургер</h2></div></div>
+      <p class="description">Слои бургера двигаются, глаза моргают, щёчки и улыбка оживают. На экране уже 500 px бургер уменьшится, а при ширине свыше 1200 px разберётся на составляющие части.</p>
+      <div class="burger-stage">
+        <span class="burger-mode mode-small">Компактный режим</span><span class="burger-mode mode-normal">Собранный бургер</span><span class="burger-mode mode-large">Разобранный бургер</span>
+        <div class="burger" role="img" aria-label="Анимированный улыбающийся бургер с булочками, салатом, сыром, помидорами, луком, котлетой и огурцами">
+          <div class="burger-shadow"></div>
+          <div class="burger-layer layer-bottom">
+            <div class="part-inner bottom-bun"></div>
+          </div>
+          <div class="burger-layer layer-pickles">
+            <div class="part-inner pickles"><span class="pickle pickle-one"></span><span class="pickle pickle-two"></span><span class="shine pickle-shine"></span></div>
+          </div>
+          <div class="burger-layer layer-sauce">
+            <div class="part-inner sauce"><span class="sauce-drip drip-one"></span><span class="sauce-drip drip-two"></span><span class="sauce-highlight"></span><span class="shine sauce-shine"></span></div>
+          </div>
+          <div class="burger-layer layer-patty">
+            <div class="part-inner patty"><span class="shine patty-shine-one"></span><span class="shine patty-shine-two"></span></div>
+          </div>
+          <div class="burger-layer layer-lettuce">
+            <div class="part-inner lettuce"><i></i><i></i><i></i><i></i><i></i><span class="shine lettuce-shine"></span></div>
+          </div>
+          <div class="burger-layer layer-tomatoes">
+            <div class="part-inner tomatoes"><span class="tomato tomato-one"></span><span class="tomato tomato-two"></span><span class="onion"></span><span class="tomato-gloss gloss-one"></span><span class="tomato-gloss gloss-two"></span></div>
+          </div>
+          <div class="burger-layer layer-cheese">
+            <div class="part-inner cheese"><span class="cheese-drop drop-one"></span><span class="cheese-drop drop-two"></span><span class="cheese-drop drop-three"></span></div>
+          </div>
+          <div class="burger-layer layer-top">
+            <div class="part-inner top-bun">
+              <span class="sesame seed-one"></span><span class="sesame seed-two"></span><span class="sesame seed-three"></span><span class="sesame seed-four"></span><span class="sesame seed-five"></span><span class="sesame seed-six"></span>
+              <div class="face"><span class="eye eye-left"><i></i></span><span class="eye eye-right"><i></i></span><span class="cheek cheek-left"></span><span class="cheek cheek-right"></span><span class="smile"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="page-footer"><div class="container"><span>Елена Мелешкова · ИВТ3</span><span>Лабораторная работа по веб-технологиям, 2026</span></div></footer>
+</body>
+</html>
+
+
+

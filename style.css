@@ -1,0 +1,298 @@
+:root {
+  --ink: #293d45;
+  --muted: #64767c;
+  --teal: #2b827e;
+  --paper: #f7f7f2;
+  --line: #e0e5e3;
+  --white: #fff;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 "Segoe UI", Arial, sans-serif; }
+a { color: inherit; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid #edb471; outline-offset: 3px; }
+.container { width: min(1050px, calc(100% - 36px)); margin: 0 auto; }
+.page-header { padding: 34px 0; background: #e8efeb; border-bottom: 1px solid #d6e0da; }
+.header-inner { display: flex; gap: 20px; align-items: flex-end; justify-content: space-between; }
+.eyebrow, .number { margin: 0; color: var(--teal); font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+h1, h2 { margin: 4px 0 0; line-height: 1.15; font-family: Georgia, serif; font-weight: normal; }
+h1 { font-size: clamp(31px, 5vw, 48px); }
+h2 { font-size: clamp(26px, 4vw, 34px); }
+.author { margin: 8px 0 0; color: var(--muted); }
+nav { display: flex; flex-wrap: wrap; gap: 7px; }
+nav a { display: grid; place-items: center; width: 43px; height: 43px; font-size: 14px; font-weight: 700; background: var(--white); border: 1px solid #d5dfd9; border-radius: 50%; text-decoration: none; transition: background .2s, color .2s; }
+nav a:hover { background: var(--teal); color: white; }
+main { padding: 20px 0 50px; }
+.demo { padding: 28px 30px 26px; background: white; border: 1px solid var(--line); border-radius: 16px; margin: 22px 0; scroll-margin-top: 12px; }
+.section-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.description { color: var(--muted); margin: 10px 0 22px; max-width: 800px; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 8px 16px; background: var(--teal); color: white; border: 0; border-radius: 7px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background .2s; }
+.button:hover { background: #176762; }
+.text-button { border: 0; background: transparent; padding: 5px 0; color: #176762; font-size: 14px; text-decoration: underline; }
+.page-footer { background: #e8efeb; color: #53676b; padding: 21px 0; font-size: 13px; }
+.page-footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+/* №10. Рукописные сплайны, последовательно открывающие фотографию через SVG mask. */
+.writing-stage {
+  display: grid;
+  place-items: center;
+  min-height: 200px;
+  padding: 18px 20px;
+  overflow: hidden;
+  border-radius: 10px;
+  background-color: #fbf8ef;
+  background-image: linear-gradient(#b8d0d337 1px, transparent 1px), linear-gradient(90deg, #b8d0d337 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.writing { display: block; width: 100%; max-width: 958px; height: auto; overflow: visible; }
+.ink-stroke { stroke-dasharray: 100; stroke-dashoffset: 100; }
+.writing.run .ink-stroke { animation: handwriting .6s linear both; animation-delay: calc(var(--i) * .32s); }
+@keyframes handwriting { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.source { margin-top: 15px; }
+.source summary { cursor: pointer; color: var(--teal); font-weight: 600; font-size: 14px; }
+.source figure { margin: 13px 0 0; }
+.source img { width: 100%; height: auto; border-radius: 7px; border: 1px solid var(--line); }
+.source figcaption { color: var(--muted); font-size: 13px; }
+
+/* №11. Нативный range остаётся доступен, самолёт и облака размещаются над ним. */
+.flight-percent { display: inline-block; font-size: 23px; font-weight: 700; color: var(--teal); }
+.flight-stage {
+  --progress: 0%;
+  background: #bce3f2;
+  border-radius: 10px;
+  min-height: 270px;
+  display: grid;
+  align-items: center;
+  padding: 35px clamp(16px,5vw,55px);
+  overflow: hidden;
+}
+.flight-route { display: grid; grid-template-columns: max-content minmax(0,1fr) max-content; align-items: center; gap: 20px; }
+.city { color: #111; font-size: clamp(14px,2.1vw,22px); white-space: nowrap; }
+.runway { position: relative; height: 88px; }
+.track { position: absolute; top: 50%; left: 21px; right: 21px; height: 5px; background: #626d80; transform: translateY(-50%); border-radius: 10px; }
+.track::before, .track::after { content: ""; position: absolute; top: 50%; width: 11px; height: 11px; border-radius: 50%; transform: translate(-50%,-50%); background: #646f81; }
+.track::before { left: 0; background: #111; }
+.track::after { left: 100%; }
+.flight-stage.arrived .track::after { background: #111; }
+.track-filled { position: absolute; inset: 0 auto 0 0; width: var(--progress); background: #111; border-radius: 10px; }
+.airplane { position: absolute; left: calc(21px + (100% - 42px) * var(--position,0)); top: 50%; width: 76px; height: 74px; transform: translate(-50%,-50%) scale(.78); z-index: 3; pointer-events: none; transition: transform .3s ease-in-out; }
+.flight-stage.flying .airplane { transform: translate(-50%,-50%) scale(1.13); }
+.flight-stage.arrived .airplane { transform: translate(-50%,-50%) scale(.82); }
+.plane-shape { position: absolute; inset: 0; filter: drop-shadow(4px 5px 3px #344c5a55); }
+.plane-body { position: absolute; width: 95%; height: 15%; left: 3%; top: 42.5%; background: linear-gradient(#fff 0%, #f7f9fa 58%, #d2e4ea 100%); border-radius: 12% 56% 56% 12%; }
+.plane-wing { position: absolute; width: 27%; height: 48%; left: 40%; background: #b65651; clip-path: polygon(0 0,28% 0,100% 100%,5% 100%); }
+.wing-top { top: 2%; }
+.wing-bottom { bottom: 2%; transform: scaleY(-1); }
+.plane-tail { position: absolute; width: 19%; height: 39%; left: 4%; top: 30.5%; background: #b65b55; clip-path: polygon(0 0,25% 0,100% 40%,100% 60%,25% 100%,0 100%,22% 54%,22% 46%); }
+.plane-engine { position: absolute; width: 12%; height: 11%; left: 47%; background: linear-gradient(90deg,#222 0 68%,#5f6b6d 68%); border-radius: 30%; }
+.engine-top { top: 28%; }
+.engine-bottom { bottom: 28%; }
+.plane-cockpit { position: absolute; right: 9%; top: 43%; width: 11%; height: 14%; background: #80b0ca; clip-path: polygon(0 0,60% 0,100% 50%,60% 100%,0 100%,38% 50%); }
+.plane-stripe { position: absolute; height: 2px; left: 17%; right: 24%; top: 49%; background: #afc7d4; opacity: .8; }
+.cloud { position: absolute; z-index: 1; width: 112px; height: 59px; opacity: 0; pointer-events: none; transform: translateX(24px) scale(.8); transition: opacity .35s ease, transform .35s ease; }
+.cloud-one { left: 25%; top: -34px; }
+.cloud-two { left: 61%; bottom: -34px; }
+.cloud i { display: block; background: #e9f8fc; border-radius: 50%; position: absolute; }
+.cloud i:nth-child(1) { width: 50%; height: 73%; top: 24%; left: 0; }
+.cloud i:nth-child(2) { width: 54%; height: 100%; top: 0; left: 23%; }
+.cloud i:nth-child(3) { width: 50%; height: 76%; top: 20%; right: 0; }
+.flight-stage.flying .cloud { opacity: .7; transform: translateX(0) scale(1); animation: cloud-drift 2.4s ease-in-out infinite alternate; }
+.cloud-two { animation-delay: -.8s !important; }
+@keyframes cloud-drift { from { translate: 8px 0; } to { translate: -12px 0; } }
+#flight-range { position: absolute; inset: 0; z-index: 5; appearance: none; -webkit-appearance: none; width: 100%; height: 100%; padding: 0; margin: 0; background: transparent; cursor: grab; touch-action: pan-y; border: 0; }
+#flight-range:active { cursor: grabbing; }
+#flight-range::-webkit-slider-runnable-track { height: 5px; background: transparent; border: 0; }
+#flight-range::-moz-range-track { height: 5px; background: transparent; border: 0; }
+#flight-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 42px; height: 68px; margin-top: -31.5px; background: transparent; border: none; border-radius: 50%; }
+#flight-range::-moz-range-thumb { width: 42px; height: 68px; background: transparent; border: none; border-radius: 50%; }
+#flight-range:focus-visible { outline: 2px dashed #164b69; outline-offset: 2px; border-radius: 12px; }
+.flight-status { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 14px; color: var(--muted); margin-top: 14px; }
+
+/* №12. Все части кофемашины — HTML-элементы, оформленные CSS. */
+.coffee-widget { position: relative; }
+.pause-input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.coffee-control { margin-bottom: 15px; }
+.pause-text { display: none; }
+.pause-input:focus-visible + .coffee-control { outline: 3px solid #edb471; outline-offset: 3px; }
+.pause-input:checked + .coffee-control .play-text { display: none; }
+.pause-input:checked + .coffee-control .pause-text { display: inline; }
+.pause-input:checked ~ .coffee-stage .coffee-machine * { animation-play-state: paused; }
+.coffee-stage { background: #f6f5f2; border-radius: 10px; display: grid; place-items: center; padding: 25px 20px; min-height: 350px; overflow: hidden; }
+.coffee-machine { position: relative; width: min(380px,100%); aspect-ratio: 380/345; }
+.machine-case { position: absolute; left: 5%; top: 19%; width: 90%; height: 72%; background: #bab1af; border-radius: 0 0 4% 4%; }
+.machine-niche { position: absolute; left: 9.5%; top: 50%; width: 81%; height: 40%; border-radius: 9% 9% 0 0; background: #807775; }
+.machine-top { position: absolute; inset: 0 0 auto; width: 100%; height: 29%; background: #dbcfcc; border-radius: 12px; z-index: 5; }
+.switch { position: absolute; width: 8.6%; aspect-ratio: 1; border-radius: 50%; background: #292425; top: 31%; animation: switch-turn 8s ease-in-out infinite; }
+.switch-left { left: 5%; }
+.switch-right { left: 17%; animation-delay: .32s; }
+.switch span { position: absolute; width: 30%; height: 65%; left: 35%; top: 72%; background: #615958; border-radius: 2px; z-index: -1; }
+.machine-light { position: absolute; width: 16.3%; aspect-ratio: 1; top: 19%; left: 41.8%; border: 6px solid #46b6a9; border-radius: 50%; background: #9dcfc5; animation: light-on 8s linear infinite; }
+.vents { position: absolute; top: 13%; right: 4%; width: 11%; height: 25%; display: flex; gap: 12%; }
+.vents i { width: 30%; height: 100%; background: #a29896; }
+.brew-head { position: absolute; left: 40%; top: 28%; width: 20%; height: 15%; background: #292425; z-index: 3; }
+.brew-head span { position: absolute; left: 8%; width: 84%; top: 35%; height: 62%; background: #292425; border-radius: 0 0 42% 42%; }
+.brew-handle { position: absolute; left: 57%; top: 34%; width: 30%; height: 7%; background: linear-gradient(90deg,#ada3a2 0 17%,#282325 17%); border-radius: 0 2px 2px 0; z-index: 2; animation: handle-nudge 8s ease infinite; }
+.brew-nozzle { position: absolute; left: 48.5%; top: 41%; width: 3%; height: 6%; background: #292425; z-index: 3; }
+.coffee-flow { position: absolute; left: 48.9%; top: 46%; width: 2.2%; height: 27%; background: linear-gradient(90deg,#805041,#603327); border-radius: 3px; transform-origin: top; transform: scaleY(0); animation: pour 8s linear infinite; z-index: 2; }
+.cup-handle { position: absolute; left: 58.2%; top: 71.8%; width: 10%; height: 10%; border: 5px solid white; border-left-color: transparent; border-radius: 50%; z-index: 4; }
+.cup { position: absolute; left: 36.5%; top: 70%; width: 27%; height: 17.8%; background: white; border-radius: 0 0 46% 46% / 0 0 100% 100%; overflow: hidden; z-index: 4; }
+.coffee-fill { position: absolute; inset: auto 0 0; height: 65%; background: #9c6a51; opacity: .85; transform: scaleY(0); transform-origin: bottom; animation: fill-cup 8s linear infinite; }
+.coffee-fill::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 14%; background: #c09270; border-radius: 50%; }
+.steam { position: absolute; width: 3%; height: 17%; top: 61%; border-left: 5px solid #e8e0dc; border-radius: 100%; opacity: 0; animation: steam-rise 8s ease-in-out infinite; z-index: 3; }
+.steam-one { left: 44%; }
+.steam-two { left: 50%; animation-delay: .32s; }
+.steam-three { left: 55%; animation-delay: .64s; }
+.machine-tray { position: absolute; left: 2.5%; bottom: 7%; width: 95%; height: 5.3%; background: #3fb9aa; border-radius: 15px; z-index: 5; }
+.machine-base { position: absolute; left: 0; bottom: 0; width: 100%; height: 8.8%; background: #171718; z-index: 4; }
+@keyframes switch-turn { 0%,5% { transform: rotate(0); } 13%,77% { transform: rotate(110deg); } 88%,100% { transform: rotate(0); } }
+@keyframes handle-nudge { 0%,8%,100% { transform: translateX(0); } 15%,78% { transform: translateX(3%); } 90% { transform: translateX(0); } }
+@keyframes light-on { 0%,8%,88%,100% { background: #9dcfc5; box-shadow: none; } 14%,79% { background: #b1f1db; box-shadow: 0 0 12px #aaf2d8; } }
+@keyframes pour { 0%,16% { transform: scaleY(0); opacity: 0; } 20%,57% { transform: scaleY(1); opacity: 1; } 62% { transform: scaleY(.1); opacity: .7; } 63%,100% { transform: scaleY(0); opacity: 0; } }
+@keyframes fill-cup { 0%,21% { transform: scaleY(0); } 61%,88% { transform: scaleY(1); opacity: .85; } 95%,100% { transform: scaleY(0); opacity: 0; } }
+@keyframes steam-rise { 0%,41% { opacity: 0; transform: translateY(0) scale(.8); } 47% { opacity: .6; } 58% { opacity: .3; transform: translate(-5px,-30px) scale(1.05); } 61% { opacity: 0; transform: translate(-7px,-45px) scale(1.2); } 63% { opacity: 0; transform: translateY(0) scale(.8); } 69% { opacity: .7; } 83% { opacity: 0; transform: translate(8px,-48px) scale(1.25); } 100% { opacity: 0; } }
+
+/* №20. Бургер: все составляющие отрисованы CSS, вложенные анимации независимы. */
+.burger-stage { position: relative; background: #f9faf7; border-radius: 10px; min-height: 405px; padding: 35px 20px 20px; display: grid; place-items: center; overflow: hidden; transition: min-height .7s ease; }
+.burger-mode { position: absolute; top: 13px; right: 15px; font-size: 12px; color: #546962; background: #e8efeb; border-radius: 20px; padding: 4px 11px; }
+.mode-small, .mode-large { display: none; }
+.burger { width: min(430px,82vw); aspect-ratio: 430/350; position: relative; transition: width .6s ease; }
+.burger-shadow { position: absolute; top: 80%; left: 3%; width: 94%; height: 16%; border-radius: 50%; background: #e3e7e4; animation: shadow-breathe 3s ease-in-out infinite; }
+.burger-layer { position: absolute; left: 3%; width: 94%; transition: transform .8s cubic-bezier(.22,.7,.2,1.15); transform: translate(var(--x,0),var(--y,0)) rotate(var(--r,0deg)); }
+.part-inner { position: relative; width: 100%; height: 100%; animation: burger-bob 3s ease-in-out infinite; }
+.layer-top { top: 3%; height: 33%; z-index: 8; }
+.top-bun { background: #f1d594; border-radius: 52% 52% 0 0 / 100% 100% 0 0; box-shadow: inset 0 -7px #e8c67b; animation-delay: 0s; }
+.sesame { display: block; position: absolute; width: 3%; height: 12%; border-radius: 50%; background: #e4bf79; animation: sesame-bounce 3s ease-in-out infinite; }
+.seed-one { left: 13%; top: 35%; }
+.seed-two { left: 24%; top: 35%; animation-delay: .2s; }
+.seed-three { left: 17%; top: 64%; animation-delay: .4s; }
+.seed-four { right: 21%; top: 35%; animation-delay: .6s; }
+.seed-five { right: 13%; top: 35%; animation-delay: .8s; }
+.seed-six { right: 17%; top: 65%; animation-delay: 1s; }
+.face { position: absolute; width: 35%; height: 56%; left: 32.5%; top: 25%; }
+.eye { width: 19%; aspect-ratio: 1; background: #fffef4; border-radius: 50%; position: absolute; top: 9%; transform-origin: center; animation: blink 4s infinite; display: grid; place-items: center; }
+.eye-left { left: 9%; }
+.eye-right { right: 9%; }
+.eye i { position: relative; display: block; width: 57%; height: 57%; border-radius: 50%; background: #151617; }
+.eye i::after { content: ""; position: absolute; top: 5%; right: 5%; width: 40%; height: 40%; background: white; border-radius: 50%; }
+.cheek { position: absolute; top: 61%; width: 16%; height: 18%; background: #ef8580; border-radius: 999px; animation: blush 3s ease-in-out infinite; }
+.cheek-left { left: 11%; }
+.cheek-right { right: 11%; }
+.smile { position: absolute; width: 16%; height: 25%; left: 42%; top: 66%; border-bottom: 4px solid #201917; border-radius: 0 0 50% 50%; animation: smile 3s ease infinite; }
+.layer-cheese { top: 35%; height: 18%; z-index: 7; }
+.cheese { animation-delay: -.3s; }
+.cheese::before { content: ""; position: absolute; inset: 0; background: #f9d962; clip-path: polygon(0 0,100% 0,100% 25%,74% 25%,50% 100%,30% 25%,0 25%); }
+.cheese-drop { position: absolute; display: block; background: #f9df72; width: 5%; height: 86%; top: 0; border-radius: 0 0 12px 12px; }
+.drop-one { left: 6%; }
+.drop-two { right: 6%; }
+.drop-three { right: 20%; height: 60%; }
+.layer-tomatoes { top: 31%; left: 8%; width: 84%; height: 18%; z-index: 6; }
+.tomatoes { animation-delay: -.45s; }
+.tomato { position: absolute; width: 43%; height: 100%; top: 0; background: #e86443; border-radius: 50%; box-shadow: inset 0 10px #f08e58; }
+.tomato-one { left: 4%; }
+.tomato-two { right: 4%; }
+.onion { position: absolute; width: 25%; height: 88%; left: 4%; top: -12%; border: 8px solid #ae43ae; border-top-color: transparent; border-radius: 50%; box-shadow: inset 0 -5px #fff3f6; }
+.tomato-gloss { position: absolute; top: 29%; border-radius: 50%; width: 18%; height: 10%; background: #ffb078; opacity: .65; }
+.gloss-one { left: 22%; }
+.gloss-two { right: 14%; }
+.layer-lettuce { top: 39%; left: 7%; width: 86%; height: 22%; z-index: 5; }
+.lettuce { animation-delay: -.7s; background: #7edb5c; border-radius: 0 0 32px 32px; height: 45%; }
+.lettuce i { position: absolute; width: 14%; height: 175%; top: 43%; background: #7edb5c; border-radius: 0 0 50% 50%; animation: leaf-wiggle 2.4s ease-in-out infinite; transform-origin: top; }
+.lettuce i:nth-child(1) { left: 0; }
+.lettuce i:nth-child(2) { left: 21%; animation-delay: .2s; }
+.lettuce i:nth-child(3) { left: 43%; animation-delay: .4s; }
+.lettuce i:nth-child(4) { left: 64%; animation-delay: .6s; }
+.lettuce i:nth-child(5) { right: 0; animation-delay: .8s; }
+.layer-patty { top: 44%; height: 25%; z-index: 4; }
+.patty { border-radius: 18% / 50%; background: #894a34; box-shadow: inset 0 -7px #773d2d; animation-delay: -1s; }
+.layer-sauce { top: 68%; left: 6%; width: 88%; height: 8%; z-index: 3; }
+.sauce { background: #e76840; border-radius: 14px; height: 61%; animation-delay: -1.3s; }
+.sauce-drip { position: absolute; background: #e76840; top: 64%; border-radius: 0 0 9px 9px; width: 5.3%; height: 210%; animation: drip-grow 3.2s ease-in-out infinite; transform-origin: top; }
+.drip-one { left: 4%; }
+.drip-two { left: 11%; height: 150%; animation-delay: .4s; }
+.sauce-highlight { background: #f48d4c; position: absolute; left: 20%; right: 14%; top: 26%; height: 22%; border-radius: 20px; opacity: .8; }
+.layer-pickles { top: 69%; left: 26%; width: 49%; height: 18%; z-index: 2; }
+.pickles { animation-delay: -1.55s; }
+.pickle { position: absolute; width: 46%; aspect-ratio: 1.15; top: -7%; border: 6px solid #79d75b; border-radius: 50%; background: repeating-linear-gradient(90deg,#bce984 0 14%,#86dc58 14% 27%); box-shadow: inset 0 0 0 5px #bbec77; }
+.pickle-one { left: 0; }
+.pickle-two { right: 0; }
+.layer-bottom { top: 72%; height: 20%; z-index: 1; }
+.bottom-bun { background: #f1d594; border-radius: 0 0 20% 20% / 0 0 100% 100%; box-shadow: inset 0 -5px #e9c77e; animation-delay: -1.8s; }
+.shine { position: absolute; display: block; width: 5%; aspect-ratio: 1; background: #fffef5; transform: rotate(45deg); animation: shine-pulse 2.5s ease infinite alternate; }
+.patty-shine-one { top: 22%; left: 5%; }
+.patty-shine-two { top: 22%; right: 4%; animation-delay: .7s; }
+.lettuce-shine { top: 38%; left: 43%; animation-delay: .5s; }
+.sauce-shine { bottom: 75%; right: 25%; width: 4%; animation-delay: 1.1s; }
+.pickle-shine { bottom: -3%; right: 12%; width: 9%; animation-delay: .4s; }
+@keyframes burger-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes sesame-bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@keyframes blink { 0%,43%,49%,100% { transform: scaleY(1); } 46% { transform: scaleY(.12); } }
+@keyframes blush { 0%,100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.12); opacity: 1; } }
+@keyframes smile { 0%,100% { transform: scaleX(1); } 50% { transform: scaleX(1.15); } }
+@keyframes leaf-wiggle { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(4deg); } }
+@keyframes drip-grow { 0%,100% { transform: scaleY(.92); } 50% { transform: scaleY(1.16); } }
+@keyframes shine-pulse { from { transform: rotate(45deg) scale(.75); opacity: .75; } to { transform: rotate(45deg) scale(1); opacity: 1; } }
+@keyframes shadow-breathe { 0%,100% { transform: scaleX(1); opacity: .85; } 50% { transform: scaleX(.95); opacity: .65; } }
+
+/* Меньше 500 px: ширина бургера уменьшается. */
+@media (max-width: 499px) {
+  .burger-stage { min-height: 255px; padding: 35px 12px 13px; }
+  .burger { width: min(230px,70vw); }
+  .mode-small { display: inline; }
+  .mode-normal { display: none; }
+  .smile { border-bottom-width: 2px; }
+  .onion { border-width: 4px; }
+  .pickle { border-width: 3px; box-shadow: inset 0 0 0 3px #bbec77; }
+}
+/* Свыше 1200 px: каждому слою задаётся собственное положение и поворот. */
+@media (min-width: 1201px) {
+  .burger-stage { min-height: 570px; }
+  .burger { width: 390px; }
+  .mode-normal { display: none; }
+  .mode-large { display: inline; }
+  .burger-shadow { opacity: .25; }
+  .layer-top { --x: -50%; --y: -87%; --r: -7deg; }
+  .layer-cheese { --x: 68%; --y: -180%; --r: 12deg; }
+  .layer-tomatoes { --x: 59%; --y: -76%; --r: 10deg; }
+  .layer-lettuce { --x: -75%; --y: 17%; --r: -8deg; }
+  .layer-patty { --x: 54%; --y: 23%; --r: 7deg; }
+  .layer-sauce { --x: -67%; --y: 110%; --r: -9deg; }
+  .layer-pickles { --x: 112%; --y: 130%; --r: 13deg; }
+  .layer-bottom { --x: -24%; --y: 135%; --r: -5deg; }
+}
+@media (max-width: 700px) {
+  .container { width: calc(100% - 24px); }
+  .page-header { padding: 23px 0; }
+  .header-inner { align-items: flex-start; flex-direction: column; }
+  .demo { padding: 20px 15px; margin: 16px 0; }
+  .writing-stage { min-height: 145px; padding: 10px; background-size: 15px 15px; }
+  .flight-stage { padding: 32px 10px; min-height: 190px; }
+  .flight-route { gap: 3px; }
+  .city { font-size: 13px; }
+  .airplane { width: 59px; height: 58px; }
+  .cloud { width: 69px; height: 43px; }
+  .cloud-one { left: 3%; top: -10px; }
+  .cloud-two { left: 45%; bottom: -9px; }
+  .coffee-stage { padding: 20px 15px; min-height: 240px; }
+  .machine-light { border-width: 4px; }
+  .cup-handle { border-width: 3px; }
+  .steam { border-left-width: 3px; }
+}
+@media (max-width: 360px) {
+  .container { width: calc(100% - 20px); }
+  .demo { padding: 18px 10px; }
+  .flight-stage { padding: 25px 6px; }
+  .city { font-size: 12px; }
+  .flight-route { gap: 1px; }
+  .airplane { width: 50px; height: 52px; }
+  .burger-stage { min-height: 230px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .writing.run .ink-stroke { animation-duration: .01s; animation-delay: 0s; }
+  .coffee-machine *, .burger *, .cloud { animation-duration: .01s !important; animation-iteration-count: 1 !important; }
+  .burger-layer, .airplane, .cloud { transition-duration: .01s; }
+}
+
+
